@@ -1,6 +1,6 @@
 # Emiratiyo Investments — API Reference
 
-Base URL: `http://localhost:8081` (Local) / `https://emiratiyo-api.fly.dev` (Production)
+Base URL: `http://localhost:8080` (Local) / `https://emiratiyo.onrender.com` (Production)
 
 ---
 

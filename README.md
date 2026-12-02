@@ -25,7 +25,7 @@ A Spring Boot monolith backend serving the Emiratiyo Investments (EM) platform. 
 | Cache | Upstash Redis (Spring Cache) |
 | Rate Limiting | Bucket4j Interceptor |
 | Monitoring | Spring Boot Admin (embedded) |
-| Deployment | Fly.io |
+| Deployment | Render |
 
 ---
 
@@ -44,8 +44,9 @@ emiratiyo-api/
 │   └── util/                    # Shared utility classes and interceptors
 ├── src/main/resources/
 │   └── application.properties   # Environment configuration & Resilience4j settings
+├── .github/workflows/
+│   └── render-deploy.yml        # Test and trigger Render deployment
 ├── Dockerfile
-├── fly.toml                     # Fly.io deployment config
 └── pom.xml
 ```
 
@@ -64,6 +65,10 @@ mvn spring-boot:run
 The application starts on [http://localhost:8080](http://localhost:8080) by default.
 
 ---
+
+## Render Deployment
+
+The GitHub Actions workflow runs `mvn clean verify` on pushes to `main` or `master`, then triggers a Render deploy hook for that tested commit. In Render, turn off automatic deploys for the service to avoid duplicate deployments. In the Render service's **Settings → Deploy Hook**, create a hook, then add its URL in GitHub under **Settings → Secrets and variables → Actions** as the repository secret `RENDER_DEPLOY_HOOK_URL`. The hook URL is the only credential needed; do not use or create a Render API token for this workflow.
 
 ## Configuration & Secrets
 

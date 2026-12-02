@@ -4,7 +4,7 @@
 
 | Branch | Purpose |
 |---|---|
-| `main` | Production — deployed to Fly.io |
+| `main` | Production — deployed to Render |
 | `dev` | Integration branch — all PRs target here |
 | `feature/<name>` | New features |
 | `fix/<name>` | Bug fixes |

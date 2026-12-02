@@ -3,14 +3,14 @@
 #   boot:
 #     admin:
 #       client:
-#         url: ${SPRING_BOOT_ADMIN_CLIENT_URL:https://emiratiyo-api.fly.dev}
+#         url: ${SPRING_BOOT_ADMIN_CLIENT_URL:https://emiratiyo.onrender.com}
 #         username: ${SPRING_BOOT_ADMIN_USERNAME:admin}
 #         password: ${SPRING_BOOT_ADMIN_PASSWORD}
 #         instance:
 #           name: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_NAME:Emiratiyo Investments API}
-#           service-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE_URL:https://emiratiyo-api.fly.dev}
-#           management-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_MANAGEMENT_URL:https://emiratiyo-api.fly.dev/actuator}
-#           health-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_HEALTH_URL:https://emiratiyo-api.fly.dev/actuator/health}
+#           service-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE_URL:https://emiratiyo.onrender.com}
+#           management-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_MANAGEMENT_URL:https://emiratiyo.onrender.com/actuator}
+#           health-url: ${SPRING_BOOT_ADMIN_CLIENT_INSTANCE_HEALTH_URL:https://emiratiyo.onrender.com/actuator/health}
 #
 # management:
 #   endpoints:

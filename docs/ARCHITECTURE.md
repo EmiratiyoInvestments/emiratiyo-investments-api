@@ -36,17 +36,15 @@ Emiratiyo Investments (EM) API is a high-performance Spring Boot monolith provid
 - **Circuit Breakers** — Powered by `Resilience4j`.
     - `emiraGroq`: Protects against AI outages. Trips after 3 failures.
     - `resendEmail`: Protects against email delivery failures. Trips after 5 failures.
-- **Dual-Key Fallback** — The AI service automatically switches to a backup API key if the primary key fails, ensuring maximum uptime.
 - **Reactive HTTP** — All external calls use **Spring WebClient** for non-blocking, resource-efficient communication.
 
 ---
 
 ## Deployment
 
-- **Platform**: Fly.io
-- **App name**: `emiratiyo-api`
-- **Region**: `bom` (Mumbai)
-- **Port**: `8081` (Internal) · HTTPS enforced externally
+- **Platform**: Render
+- **Service URL**: `https://emiratiyo.onrender.com`
+- **Port**: `8080` (internal) · HTTPS enforced externally
 - **Runtime**: Java 21 (Docker-based)
 
 ---

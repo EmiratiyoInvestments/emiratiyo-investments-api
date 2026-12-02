@@ -9,7 +9,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
 import java.util.Arrays;
-import java.util.stream.Stream;
 
 @Slf4j
 @Configuration
@@ -25,12 +24,7 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
         
         config.setAllowCredentials(true);
-        String[] origins = Stream.concat(
-                Arrays.stream(allowedOrigins),
-                Stream.of("https://emiratiyo-api.fly.dev"))
-                .distinct()
-                .toArray(String[]::new);
-        config.setAllowedOrigins(Arrays.asList(origins));
+        config.setAllowedOrigins(Arrays.asList(allowedOrigins));
         config.setAllowedHeaders(Arrays.asList("X-Internal-Key", "Content-Type", "Accept", "Origin", "Authorization"));
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));
         config.setExposedHeaders(Arrays.asList("X-Internal-Key", "Content-Type"));
