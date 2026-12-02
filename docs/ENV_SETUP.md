@@ -35,17 +35,15 @@ Create a file named `src/main/resources/application-local.properties` (this file
 | Property | Description |
 |---|---|
 | `em.resend.api.key` | Resend API key for emails |
-| `emira.ai.provider` | `groq` (default) or `gemini` |
 | `emira.groq.api-key` | Groq API key (`EMIRA_GROQ_API_KEY`) |
-| `emira.groq.model` | Groq model id (default `llama-3.3-70b-versatile`) |
-| `emira.gemini.primary-key` | Google Gemini API key (backup) |
+| `emira.groq.model` | Groq model id (default `openai/gpt-oss-120b`) |
 | `emira.internal.secret` | Shared secret for `/api/v1/internal/*` |
 
 ### Resilience (Circuit Breakers)
 
 | Property | Description |
 |---|---|
-| `resilience4j.circuitbreaker.instances.emiraGemini.failureRateThreshold` | AI Failure % before trip |
+| `resilience4j.circuitbreaker.instances.emiraGroq.failureRateThreshold` | AI Failure % before trip |
 | `resilience4j.circuitbreaker.instances.resendEmail.failureRateThreshold` | Email Failure % before trip |
 
 ### Logging

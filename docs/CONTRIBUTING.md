@@ -14,7 +14,7 @@
 
 ## Local Setup
 
-**Prerequisites:** Java 21, Maven 3.9+, PostgreSQL, Gemini API key.
+**Prerequisites:** Java 21, Maven 3.9+, PostgreSQL, Groq API key.
 
 ```bash
 # 1. Clone the repo

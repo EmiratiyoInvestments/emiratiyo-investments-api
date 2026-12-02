@@ -2,7 +2,7 @@
 
 ## Overview
 
-Emiratiyo Investments (EM) API is a high-performance Spring Boot monolith providing real estate intelligence for Dubai. It features automated contact handling, business setup inquiries, and Emira — an AI-powered property analyst backed by Google Gemini 2.5 Flash.
+Emiratiyo Investments (EM) API is a high-performance Spring Boot monolith providing real estate intelligence for Dubai. It features automated contact handling, business setup inquiries, and Emira — an AI-powered property analyst backed by Groq.
 
 ---
 
@@ -34,7 +34,7 @@ Emiratiyo Investments (EM) API is a high-performance Spring Boot monolith provid
 ## Resilience Patterns
 
 - **Circuit Breakers** — Powered by `Resilience4j`.
-    - `emiraGemini`: Protects against AI outages. Trips after 3 failures.
+    - `emiraGroq`: Protects against AI outages. Trips after 3 failures.
     - `resendEmail`: Protects against email delivery failures. Trips after 5 failures.
 - **Dual-Key Fallback** — The AI service automatically switches to a backup API key if the primary key fails, ensuring maximum uptime.
 - **Reactive HTTP** — All external calls use **Spring WebClient** for non-blocking, resource-efficient communication.
@@ -64,5 +64,5 @@ Emiratiyo Investments (EM) API is a high-performance Spring Boot monolith provid
 | Integration | Purpose |
 |---|---|
 | [Resend](https://resend.com) | Transactional email delivery for form submissions |
-| [Google Gemini 2.5 Flash](https://ai.google.dev) | AI engine powering market analysis |
+| [Groq](https://groq.com) | AI inference for market analysis |
 | [Upstash Redis](https://upstash.com) | Distributed caching for AI history and rate limiting |

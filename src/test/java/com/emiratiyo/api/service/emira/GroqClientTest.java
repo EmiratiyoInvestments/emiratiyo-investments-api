@@ -56,7 +56,7 @@ class GroqClientTest {
                 .exchangeFunction(request -> Mono.just(response))
                 .build());
         ReflectionTestUtils.setField(groqClient, "apiKey", "test-key");
-        ReflectionTestUtils.setField(groqClient, "model", "llama-3.3-70b-versatile");
+        ReflectionTestUtils.setField(groqClient, "model", "openai/gpt-oss-120b");
         return groqClient;
     }
 }

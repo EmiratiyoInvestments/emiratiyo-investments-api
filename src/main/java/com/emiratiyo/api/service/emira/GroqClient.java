@@ -27,7 +27,7 @@ public class GroqClient {
     @Value("${emira.groq.api-key:}")
     private String apiKey;
 
-    @Value("${emira.groq.model:llama-3.3-70b-versatile}")
+    @Value("${emira.groq.model:openai/gpt-oss-120b}")
     private String model;
 
     private final WebClient webClient;

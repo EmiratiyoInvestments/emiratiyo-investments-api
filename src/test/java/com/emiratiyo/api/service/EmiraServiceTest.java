@@ -2,7 +2,7 @@ package com.emiratiyo.api.service;
 
 import com.emiratiyo.api.dto.EmiraAnalysisRequest;
 import com.emiratiyo.api.entity.EmiraAnalysisEntity;
-import com.emiratiyo.api.service.emira.AiClient;
+import com.emiratiyo.api.service.emira.GroqClient;
 import com.emiratiyo.api.service.emira.EmiraPromptBuilder;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,13 +28,13 @@ class EmiraServiceTest {
     private EmiraPromptBuilder emiraPromptBuilder;
 
     @Mock
-    private AiClient aiClient;
+    private GroqClient groqClient;
 
     @InjectMocks
     private EmiraService emiraService;
 
     @Test
-    void analyseBuildsPromptCallsGeminiAndSavesHistory() {
+    void analyseBuildsPromptCallsAiClientAndSavesHistory() {
         EmiraAnalysisRequest request = EmiraAnalysisRequest.builder()
                 .area("Downtown Dubai")
                 .analysisType(MARKET_PULSE)
@@ -43,14 +43,14 @@ class EmiraServiceTest {
                 .build();
 
         when(emiraPromptBuilder.buildPrompt(request)).thenReturn("prompt");
-        when(aiClient.generateContent("prompt")).thenReturn(Mono.just("analysis-result"));
+        when(groqClient.generateContent("prompt")).thenReturn(Mono.just("analysis-result"));
 
         StepVerifier.create(emiraService.analyse(request))
                 .expectNext("analysis-result")
                 .verifyComplete();
 
         verify(emiraPromptBuilder).buildPrompt(request);
-        verify(aiClient).generateContent("prompt");
+        verify(groqClient).generateContent("prompt");
 
         ArgumentCaptor<EmiraAnalysisEntity> savedCaptor = ArgumentCaptor.forClass(EmiraAnalysisEntity.class);
         verify(emiraHistoryService).save(savedCaptor.capture());

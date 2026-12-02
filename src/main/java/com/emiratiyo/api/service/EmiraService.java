@@ -3,7 +3,7 @@ package com.emiratiyo.api.service;
 import com.emiratiyo.api.dto.EmiraAnalysisRequest;
 import com.emiratiyo.api.entity.EmiraAnalysisEntity;
 import com.emiratiyo.api.exception.AiAnalysisException;
-import com.emiratiyo.api.service.emira.AiClient;
+import com.emiratiyo.api.service.emira.GroqClient;
 import com.emiratiyo.api.service.emira.EmiraPromptBuilder;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
@@ -18,16 +18,16 @@ public class EmiraService {
 
     private final EmiraHistoryService emiraHistoryService;
     private final EmiraPromptBuilder emiraPromptBuilder;
-    private final AiClient aiClient;
+    private final GroqClient groqClient;
    
-    @CircuitBreaker(name = "emiraGemini", fallbackMethod = "fallbackAnalyse")
+    @CircuitBreaker(name = "emiraGroq", fallbackMethod = "fallbackAnalyse")
     public Mono<String> analyse(EmiraAnalysisRequest request) {
         log.info("=== EMIRA ANALYSE CALLED === type: {}, area: {}",
                 request.analysisType(), request.area());
 
         String prompt = emiraPromptBuilder.buildPrompt(request);
 
-        return aiClient.generateContent(prompt)
+        return groqClient.generateContent(prompt)
             .doOnSuccess(text -> {
                 log.info("AI response received, length: {}", text.length());
                 // Save to history asynchronously

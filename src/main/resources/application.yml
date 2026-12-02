@@ -32,7 +32,5 @@
 # resilience4j:
 #   circuitbreaker:
 #     instances:
-#       emiraGemini:
-#         registerHealthIndicator: true
 #       resendEmail:
 #         registerHealthIndicator: true
